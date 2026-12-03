@@ -28,6 +28,7 @@ export type Database = {
           puppy_name: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           city_state?: string | null
           created_at?: string
@@ -62,6 +63,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
