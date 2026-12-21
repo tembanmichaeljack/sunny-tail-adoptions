@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { WaitlistForm } from "@/components/waitlist-form";
 import { AdoptionProcess } from "@/components/adoption-process";
 import { OrderForm } from "@/components/order-form";
 import { PuppyCard } from "@/components/puppy-card";
@@ -10,7 +11,7 @@ const title = "Available Golden Retriever Puppies — Golden Sunny Tail";
 const description =
   "Current Golden Retriever puppies with photos, temperament, pricing and a details view with the order form for each puppy.";
 
-const canonicalUrl = "https://sunny-tail-adoptions.lovable.app/puppies";
+const canonicalUrl = "https://www.sunnytailadoption.com/puppies";
 
 export const Route = createFileRoute("/puppies")({
   head: () => ({
@@ -55,6 +56,7 @@ function PuppiesPage() {
       </section>
 
       <AdoptionProcess />
+      <WaitlistForm />
 
       <section className="py-20">
         <div className="mx-auto w-full max-w-3xl px-5">

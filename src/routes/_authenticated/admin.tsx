@@ -36,6 +36,16 @@ function AdminPage() {
     },
   });
 
+  const waitlist = useQuery({
+    queryKey: ["admin-waitlist"],
+    enabled: data?.isAdmin === true,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("litter_waitlist").select("id, full_name, email, phone, preferences, created_at, status").order("created_at", { ascending: false }).order("id", { ascending: false }).limit(100);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
   async function signOut() {
     await queryClient.cancelQueries();
     queryClient.clear();
@@ -87,6 +97,7 @@ function AdminPage() {
           </table>
         </div>
       )}
+      {data?.isAdmin && <section className="mt-12"><h2 className="text-xl font-semibold">Upcoming-litter waitlist</h2>{waitlist.isLoading && <p>Loading waitlist…</p>}{waitlist.error && <p>Could not load waitlist requests.</p>}{waitlist.data?.length === 0 && <p className="mt-4 text-muted-foreground">No waitlist requests yet.</p>}<div className="mt-4 space-y-3">{waitlist.data?.map((row) => <article key={row.id} className="rounded-md border border-border p-4"><h3>{row.full_name}</h3><p>{row.email} · {row.phone || "No phone"}</p><p className="whitespace-pre-wrap">{row.preferences}</p><p className="text-sm text-muted-foreground">{new Date(row.created_at).toLocaleString()} · {row.status}</p></article>)}</div></section>}
     </div>
   );
 }

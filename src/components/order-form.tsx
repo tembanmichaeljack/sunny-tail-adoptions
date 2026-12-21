@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation } from "@tanstack/react-query";
+import { submitOrder } from "@/lib/enquiries.functions";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -13,9 +16,12 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { puppies } from "@/data/puppies";
-import { supabase } from "@/integrations/supabase/client";
+
 
 export function OrderForm({ puppyId, compact = false }: { puppyId?: string; compact?: boolean }) {
+  const send = useServerFn(submitOrder);
+  const mutation = useMutation({ mutationFn: send });
+  const [confirmation, setConfirmation] = useState("");
   const [selected, setSelected] = useState(puppyId ?? "");
   const [submitting, setSubmitting] = useState(false);
 
@@ -27,32 +33,22 @@ export function OrderForm({ puppyId, compact = false }: { puppyId?: string; comp
         if (submitting) return;
         const form = event.currentTarget;
         const fd = new FormData(form);
-        const str = (k: string, max: number) => {
-          const v = String(fd.get(k) ?? "").trim().slice(0, max);
-          return v || null;
-        };
-        const delivery = String(fd.get("delivery") ?? "pickup");
-        const puppy = puppies.find((p) => p.id === selected);
-        setSubmitting(true);
-        const { error } = await supabase.from("order_requests").insert({
-          full_name: str("name", 200) ?? "",
-          email: str("email", 255) ?? "",
-          phone: str("phone", 50),
-          city_state: str("city", 200),
-          puppy_id: puppy?.id ?? null,
-          puppy_name: puppy?.name ?? null,
-          delivery_method: ["pickup", "ground", "flight"].includes(delivery) ? delivery : "pickup",
-          notes: str("notes", 5000),
-        });
-        setSubmitting(false);
-        if (error) {
-          toast.error("Something went wrong", {
-            description: "Your request wasn't sent. Please try again or email us.",
-          });
-          return;
+        const value = (key: string) => String(fd.get(key) ?? "").trim();
+        setSubmitting(true); setConfirmation("");
+        try {
+          const result = await mutation.mutateAsync({ data: {
+            full_name: value("name"), email: value("email"), phone: value("phone"), city_state: value("city"),
+            puppy_id: selected, delivery_method: value("delivery") as "pickup" | "ground" | "flight", notes: value("notes"), trap: value("website"),
+          } });
+          if (!result.ok) throw new Error("Not saved");
+        } catch {
+          toast.error("Something went wrong", { description: "Your request wasn't saved. Please try again or text us." });
+          setSubmitting(false); return;
         }
+        setSubmitting(false);
+        setConfirmation("Your order request has been saved. We will contact you to confirm availability.");
         toast.success("Order request received", {
-          description: "We'll email you within 24 hours to confirm availability.",
+          description: "Your request is saved. We will contact you to confirm availability.",
         });
         form.reset();
         setSelected(puppyId ?? "");
@@ -85,9 +81,9 @@ export function OrderForm({ puppyId, compact = false }: { puppyId?: string; comp
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label>Puppy of interest</Label>
+          <Label htmlFor={`puppy-${puppyId ?? "general"}`}>Puppy of interest</Label>
           <Select value={selected} onValueChange={setSelected} name="puppy">
-            <SelectTrigger>
+            <SelectTrigger id={`puppy-${puppyId ?? "general"}`}>
               <SelectValue placeholder="Choose a puppy" />
             </SelectTrigger>
             <SelectContent>
@@ -100,9 +96,9 @@ export function OrderForm({ puppyId, compact = false }: { puppyId?: string; comp
           </Select>
         </div>
         <div className="space-y-2">
-          <Label>Pickup or delivery</Label>
+          <Label htmlFor={`delivery-${puppyId ?? "general"}`}>Pickup or delivery</Label>
           <Select defaultValue="pickup" name="delivery">
-            <SelectTrigger>
+            <SelectTrigger id={`delivery-${puppyId ?? "general"}`}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -124,11 +120,13 @@ export function OrderForm({ puppyId, compact = false }: { puppyId?: string; comp
         />
       </div>
 
-      <Button type="submit" size="lg" className="w-full">
-        Submit order request
+      <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div>
+      <p role="status" className="text-sm">{confirmation}</p>
+      <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+        {submitting ? "Saving…" : "Submit order request"}
       </Button>
       <p className="text-center text-xs text-muted-foreground">
-        No payment now  we confirm availability first.
+        No payment now — we confirm availability first.
       </p>
     </form>
   );

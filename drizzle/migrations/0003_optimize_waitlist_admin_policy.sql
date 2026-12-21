@@ -1,0 +1,1 @@
+ALTER POLICY "Administrators can view waitlist" ON public.litter_waitlist USING ((select public.has_role((select auth.uid()), 'admin'::public.app_role)));

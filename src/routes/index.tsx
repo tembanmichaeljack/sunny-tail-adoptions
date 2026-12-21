@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Award, HeartHandshake, PawPrint, ShieldCheck, Stethoscope } from "lucide-react";
+import { PawPrint } from "lucide-react";
 
 import heroImage from "@/assets/hero-front.png";
 import { AdoptionProcess } from "@/components/adoption-process";
@@ -11,10 +11,10 @@ import { Button } from "@/components/ui/button";
 import { puppies } from "@/data/puppies";
 import { site } from "@/data/site";
 
-const title = "Golden Sunny Tail — Family-Raised Golden Retriever Puppies";
+const title = "Golden Sunny Tail — Golden Retriever Puppies";
 const description =
-  "Family-raised, health-tested Golden Retriever puppies. Browse available puppies, view full details, and reserve your new companion today.";
-const canonicalUrl = "https://sunny-tail-adoptions.lovable.app/";
+  "Browse Golden Retriever puppy photos, profiles and prices. Text Golden Sunny Tail or send an order request to confirm availability.";
+const canonicalUrl = "https://www.sunnytailadoption.com/";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,29 +47,6 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const promises = [
-  {
-    icon: Stethoscope,
-    title: "Vet checked",
-    body: "Every puppy leaves with a health exam, vaccinations, deworming and a microchip.",
-  },
-  {
-    icon: Award,
-    title: "Health-tested parents",
-    body: "Hips, elbows, eyes and heart cleared on both sides of every litter.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Raised indoors",
-    body: "Handled daily from birth, socialised with children, noise and other dogs.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Two years guarantee",
-    body: "A written genetic health guarantee and lifetime support from us.",
-  },
-];
-
 function Home() {
   const featured = puppies.slice(0, 3);
 
@@ -90,11 +67,10 @@ function Home() {
               {site.location}
             </p>
             <h1 className="mt-4 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-              Golden Sunny Tail puppies raised in a home, not a cage.
+              Find your Golden Retriever companion.
             </h1>
             <p className="text-balance-pretty mt-5 max-w-xl text-lg text-muted-foreground">
-              We breed a small number of litters each year so every puppy gets the handling,
-              training and health care that makes settling into your family easy.
+              Explore puppy photos and profiles, then text Golden Sunny Tail or send an order request to discuss the right puppy for your home.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
@@ -107,24 +83,14 @@ function Home() {
             <div className="mt-4">
               <ContactActions emphasis="hero" />
             </div>
-            <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
-              {[
-                ["12 yrs", "Breeding goldens"],
-                ["300+", "Puppies placed"],
-                ["4.9/5", "Family rating"],
-              ].map(([value, label]) => (
-                <div key={label}>
-                  <dt className="font-display text-2xl text-foreground">{value}</dt>
-                  <dd className="text-xs tracking-wide text-muted-foreground uppercase">{label}</dd>
-                </div>
-              ))}
-            </dl>
+
           </div>
 
           <div className="relative">
             <div className="animate-float-slow">
               <img
                 src={heroImage}
+                fetchPriority="high"
                 alt="A young Golden Retriever puppy smiling on a cobblestone path"
                 width={1600}
                 height={1008}
@@ -142,35 +108,9 @@ function Home() {
               </div>
             </div>
 
-            <div className="animate-float-soft absolute -top-5 right-2 rounded-2xl border border-border bg-card/95 px-4 py-2 text-center shadow-soft backdrop-blur [animation-delay:-3s] sm:right-6">
-              <p className="font-display text-lg text-foreground">4.9/5</p>
-              <p className="text-[11px] tracking-wide text-muted-foreground uppercase">
-                Family rated
-              </p>
-            </div>
+
           </div>
 
-        </div>
-      </section>
-
-      <section className="py-20">
-        <div className="mx-auto w-full max-w-6xl px-5">
-          <SectionHeading
-            eyebrow="Why families choose us"
-            title="Raised right, from day one"
-            description="Small litters, big care. Here is what comes with every puppy."
-          />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {promises.map(({ icon: Icon, ...p }) => (
-              <div key={p.title} className="rounded-3xl border border-border bg-card p-6 shadow-soft">
-                <span className="flex size-11 items-center justify-center rounded-2xl bg-accent text-primary">
-                  <Icon className="size-5" />
-                </span>
-                <h3 className="mt-5 text-lg">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -194,6 +134,7 @@ function Home() {
         </div>
       </section>
 
+      <section className="py-16"><div className="mx-auto max-w-6xl px-5"><h2 className="text-3xl">Meet your puppy before paying</h2><p className="mt-4 text-muted-foreground">Ask us to arrange a visit or video call to see your puppy with its mother before making a payment.</p><div className="mt-6"><ContactActions /></div></div></section>
       <AdoptionProcess />
       <Testimonials limit={3} />
     </>

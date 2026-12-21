@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock, Mail, MapPin } from "lucide-react";
+import { Mail } from "lucide-react";
 
 import { OrderForm } from "@/components/order-form";
 import { ContactActions } from "@/components/contact-actions";
@@ -10,7 +10,7 @@ const title = "Contact Golden Sunny Tail";
 const description =
   "Reach us by email or text, or send the order form to reserve a family-raised Golden Retriever puppy.";
 
-const canonicalUrl = "https://sunny-tail-adoptions.lovable.app/contact";
+const canonicalUrl = "https://www.sunnytailadoption.com/contact";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -39,8 +39,6 @@ function ContactPage() {
       value: site.phone,
       href: `sms:${site.phone.replace(/[^+\d]/g, "")}`,
     },
-    { icon: MapPin, label: "Location", value: site.location },
-    { icon: Clock, label: "Hours", value: site.hours },
   ];
 
   return (
@@ -52,7 +50,7 @@ function ContactPage() {
             as="h1"
             eyebrow="Contact"
             title="Talk to us about a puppy"
-            description="We answer most messages within 24 hours."
+            description="Text us or send an order request to discuss a puppy."
           />
           <div className="mt-6">
             <ContactActions />

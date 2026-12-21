@@ -52,7 +52,7 @@ const publicPages = ["/", "/puppies", "/about", "/adoption", "/testimonials", "/
 
 export function ContactCta() {
   const pathname = useLocation({ select: (location) => location.pathname });
-  if (!publicPages.includes(pathname)) return null;
+  if (!publicPages.includes(pathname) && !pathname.startsWith("/puppies/")) return null;
 
   return (
     <section aria-labelledby="contact-cta-heading" className="border-t border-border bg-cream py-12">

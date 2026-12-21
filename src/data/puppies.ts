@@ -50,7 +50,7 @@ export const puppies: Puppy[] = [
     status: "Available",
     temperament: ["Confident", "Playful", "Loyal"],
     description:
-      "Cooper is bold, bright and full of joy. He is the first to greet visitors and the last to leave a game of fetch. His bright white cream coat comes from a champion line, and he already retrieves a soft toy across the yard. Best suited to an active family with a fenced yard and time for daily play.",
+      "Cooper is bold, bright and full of joy. He is the first to greet visitors and the last to leave a game of fetch. He has a bright white cream coat. Best suited to an active family with a fenced yard and time for daily play.",
     included: ["Vet health check", "First vaccinations & deworming", "Microchip", "Two-year health guarantee"],
   },
   {

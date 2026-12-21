@@ -15,8 +15,7 @@ export function SiteFooter() {
             <span className="font-display text-lg font-semibold">{site.name}</span>
           </div>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-            Healthy, well socialized Golden Sunny tail raised in our home and matched thoughtfully
-            with the families who will love them.
+            Explore Golden Retriever puppies and contact Golden Sunny Tail to discuss availability and your next companion.
           </p>
         </div>
 

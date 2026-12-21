@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { site } from "@/data/site";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { FloatingSmsButton } from "@/components/floating-sms-button";
@@ -86,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Golden Sunny Tail — Golden Retriever Puppies" },
       {
         name: "description",
-        content: "Family-raised, health-tested Golden Retriever puppies. Browse available puppies and reserve your new companion.",
+        content: "Browse Golden Retriever puppies, explore their profiles, and contact Golden Sunny Tail about availability.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -112,18 +113,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Golden Sunny Tail",
-          url: "https://sunny-tail-adoptions.lovable.app",
+          url: "https://www.sunnytailadoption.com",
           description:
-            "Family-raised, health-tested Golden Retriever puppies matched thoughtfully with their families.",
-          logo: "https://sunny-tail-adoptions.lovable.app/favicon.png",
+            "Golden Retriever puppy profiles and adoption enquiries.",
+          logo: "https://www.sunnytailadoption.com/favicon.png",
           email: "goldensunnytail@gmail.com",
-          telephone: "+13474606164",
+          telephone: site.phone,
           contactPoint: [
             {
               "@type": "ContactPoint",
               contactType: "customer support",
               email: "goldensunnytail@gmail.com",
-              telephone: "+13474606164",
+              telephone: site.phone,
             },
           ],
         }),

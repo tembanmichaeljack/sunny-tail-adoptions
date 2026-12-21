@@ -15,6 +15,20 @@
       "when": 1790296335599,
       "tag": "0001_admin_roles_and_order_read",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797895877412,
+      "tag": "0002_create_litter_waitlist",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797895915188,
+      "tag": "0003_optimize_waitlist_admin_policy",
+      "breakpoints": true
     }
   ]
 }

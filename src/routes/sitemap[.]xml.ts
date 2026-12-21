@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { puppies } from "@/data/puppies";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "https://sunny-tail-adoptions.lovable.app";
+const BASE_URL = "https://www.sunnytailadoption.com";
 
 interface SitemapEntry {
   path: string;
@@ -17,6 +18,7 @@ const entries: SitemapEntry[] = [
   { path: "/testimonials", changefreq: "monthly", priority: "0.6" },
   { path: "/faq", changefreq: "monthly", priority: "0.6" },
   { path: "/contact", changefreq: "monthly", priority: "0.7" },
+  ...puppies.map((puppy) => ({ path: `/puppies/${puppy.id}`, changefreq: "weekly" as const, priority: "0.8" })),
 ];
 
 export const Route = createFileRoute("/sitemap.xml")({

@@ -5,9 +5,9 @@ import { Testimonials } from "@/components/testimonials";
 
 const title = "Family Photos & Reviews — Golden Sunny Tail";
 const description =
-  "Photos and words from families who adopted our Golden Retriever puppies and welcomed them home.";
+  "Family experiences at Golden Sunny Tail. Verified customer reviews are shared with permission.";
 
-const canonicalUrl = "https://sunny-tail-adoptions.lovable.app/testimonials";
+const canonicalUrl = "https://www.sunnytailadoption.com/testimonials";
 
 export const Route = createFileRoute("/testimonials")({
   head: () => ({
@@ -38,7 +38,7 @@ function TestimonialsPage() {
             as="h1"
             eyebrow="Our families"
             title="The homes our puppies grew into"
-            description="Send us a photo after your puppy settles in and we'll add your family to this wall."
+            description="Have you welcomed one of our puppies home? Contact us to share your experience and a family photo."
           />
         </div>
       </section>

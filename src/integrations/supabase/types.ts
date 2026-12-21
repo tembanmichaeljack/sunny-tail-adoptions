@@ -14,6 +14,37 @@ export type Database = {
   }
   public: {
     Tables: {
+      litter_waitlist: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          phone: string | null
+          preferences: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          phone?: string | null
+          preferences?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          phone?: string | null
+          preferences?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       order_requests: {
         Row: {
           city_state: string | null

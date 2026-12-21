@@ -19,7 +19,7 @@ const steps = [
     icon: HeartHandshake,
     step: "03",
     title: "Confirmation & pickup or delivery",
-    body: "After we review your order, we contact you to confirm availability and finalise the details of your puppy. Soon after, your new Golden Retriever companion will be ready to join your home and start a lifetime of memories. 🐾",
+    body: "After we review your order, we contact you to confirm availability and finalize the details of your puppy. Soon after, your new Golden Retriever companion will be ready to join your home and start a lifetime of memories.",
   },
 ];
 

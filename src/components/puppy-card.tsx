@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 
 import { OrderForm } from "@/components/order-form";
@@ -50,10 +51,11 @@ export function PuppyCard({ puppy }: { puppy: Puppy }) {
           ))}
         </div>
 
+        <Button asChild variant="secondary" className="mt-6 w-full"><Link to="/puppies/$puppyId" params={{ puppyId: puppy.id }}>Details</Link></Button>
         <Dialog>
           <DialogTrigger asChild>
             <Button variant="secondary" className="mt-6 w-full">
-              Details
+              Quick view
             </Button>
           </DialogTrigger>
           <DialogContent className="max-h-[88vh] overflow-y-auto sm:max-w-2xl">
@@ -88,18 +90,6 @@ export function PuppyCard({ puppy }: { puppy: Puppy }) {
                 </div>
               ))}
             </dl>
-
-            <div>
-              <h4 className="text-base">Goes home with</h4>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                {puppy.included.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Check className="size-4 text-primary" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
 
             <div className="border-t border-border pt-6">
               <h4 className="text-base">Order form — reserve {puppy.name}</h4>

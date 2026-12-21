@@ -1,4 +1,4 @@
-import { Quote, Star } from "lucide-react";
+import { Quote } from "lucide-react";
 
 import family1Photo from "@/assets/family-1-photo.jpg";
 import familyDana from "@/assets/family-dana.jpg";
@@ -56,7 +56,10 @@ export function Testimonials({
   heading?: boolean;
   limit?: number;
 }) {
-  const items = typeof limit === "number" ? testimonials.slice(0, limit) : testimonials;
+  const approvedTestimonials: Testimonial[] = []; // Display only owner-verified reviews.
+  const items = typeof limit === "number" ? approvedTestimonials.slice(0, limit) : approvedTestimonials;
+
+  if (!items.length) return null;
 
   return (
     <section className="py-14 sm:py-20">
@@ -70,7 +73,7 @@ export function Testimonials({
         ) : null}
 
         <div
-          className={`grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4 ${
+          className={`grid grid-cols-1 gap-6 md:grid-cols-2 ${
             heading ? "mt-10 sm:mt-12" : ""
           }`}
         >
@@ -85,14 +88,10 @@ export function Testimonials({
                 loading="lazy"
                 width={1000}
                 height={800}
-                className="aspect-[16/10] w-full object-cover"
+                className="mx-auto mt-6 size-20 rounded-full object-cover object-center sm:size-24"
               />
               <figcaption className="flex flex-1 flex-col p-4">
-                <div className="flex items-center gap-0.5 text-primary">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="size-3.5 fill-current" />
-                  ))}
-                </div>
+
                 <blockquote className="mt-2 flex-1 text-[13px] leading-relaxed text-muted-foreground">
                   <Quote className="mb-1 inline size-3.5 text-primary/40" /> {t.quote}
                 </blockquote>

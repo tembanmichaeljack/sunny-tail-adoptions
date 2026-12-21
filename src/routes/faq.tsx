@@ -1,18 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { SectionHeading } from "@/components/section-heading";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+
 
 const title = "Puppy Adoption FAQ — Golden Sunny Tail";
 const description =
-  "Answers about pricing, health guarantees, delivery, waitlists and caring for a new Golden Retriever puppy.";
+  "Answers about puppy enquiries, order requests, meeting your puppy, upcoming-litter interest, and requesting written adoption terms.";
 
-const canonicalUrl = "https://sunny-tail-adoptions.lovable.app/faq";
+const canonicalUrl = "https://www.sunnytailadoption.com/faq";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
@@ -48,30 +43,11 @@ export const Route = createFileRoute("/faq")({
 });
 
 const faqs = [
-  {
-    q: "How old are puppies when they go home?",
-    a: "Eight weeks at the earliest. Some puppies need an extra week or two, and we never rush a puppy out the door before they are ready.",
-  },
-  {
-    q: "What does the price include?",
-    a: "Vet exam, age-appropriate vaccinations, deworming, microchip, health certificate, starter food and a blanket from the litter, plus a written two-year genetic health guarantee.",
-  },
-  {
-    q: "Can I reserve a puppy before it is born?",
-    a: "Yes. Join the waitlist and you'll get first pick of the next litter in the order requests were received.",
-  },
-  {
-    q: "Do you deliver?",
-    a: "Pickup at the kennel is included. Ground delivery and in-cabin flight nanny service are available and quoted by distance.",
-  },
-  {
-    q: "Are the parents health tested?",
-    a: "Every parent is cleared for hips, elbows, eyes and heart. We're glad to share the certificates before you commit.",
-  },
-  {
-    q: "What if things don't work out at home?",
-    a: "Call us. We help troubleshoot first, and if rehoming is truly the only answer, your golden always has a place back with us.",
-  },
+  { q: "How do I enquire about a puppy?", a: "Browse Our Puppies, open a puppy profile, and complete the order form with your contact details and home information. You can also text Golden Sunny Tail." },
+  { q: "Do I pay when submitting the form?", a: "No payment is taken by the order form. Send your request to confirm availability and discuss the next steps." },
+  { q: "Can I see the puppy before paying?", a: "Ask to arrange a visit or video call to see the puppy with its mother before making a payment." },
+  { q: "How can I ask about upcoming litters?", a: "Use the upcoming-litter waitlist form on Our Puppies to record your interest. Joining does not reserve a puppy or guarantee availability." },
+  { q: "Where can I get health, deposit, refund and delivery terms?", a: "Contact Golden Sunny Tail and request the written terms before making a commitment or payment." },
 ];
 
 function FaqPage() {
@@ -91,16 +67,14 @@ function FaqPage() {
 
       <section className="py-16">
         <div className="mx-auto w-full max-w-3xl px-5">
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((f, i) => (
-              <AccordionItem key={f.q} value={`item-${i}`}>
-                <AccordionTrigger className="text-left text-base">{f.q}</AccordionTrigger>
-                <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
-                  {f.a}
-                </AccordionContent>
-              </AccordionItem>
+          <div className="space-y-4">
+            {faqs.map((f) => (
+              <details key={f.q} className="rounded-2xl border border-border bg-card p-5" open>
+                <summary className="cursor-pointer font-medium">{f.q}</summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+              </details>
             ))}
-          </Accordion>
+          </div>
         </div>
       </section>
     </>
