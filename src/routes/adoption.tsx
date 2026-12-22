@@ -46,7 +46,7 @@ function AdoptionPage() {
 
       <AdoptionProcess />
 
-      <section className="py-12"><div className="mx-auto max-w-6xl px-5"><h2 className="text-2xl">Before you make a payment</h2><p className="mt-3 text-muted-foreground">Ask to visit or video call to see your puppy with its mother. Read our health guarantee below and request the written deposit, refund and delivery terms before deciding.</p><Link to="/adoption" hash="health-guarantee" className="mt-4 inline-block font-medium text-primary underline underline-offset-4">Read our health guarantee</Link></div></section>
+      <section className="py-12"><div className="mx-auto max-w-6xl px-5"><h2 className="text-2xl">Before you make a payment</h2><p className="mt-3 text-muted-foreground">Ask to visit or see photos and videos of your puppy. Read our health guarantee below and request the written deposit, refund and delivery terms before deciding.</p><Link to="/adoption" hash="health-guarantee" className="mt-4 inline-block font-medium text-primary underline underline-offset-4">Read our health guarantee</Link></div></section>
 
       <section id="health-guarantee" aria-labelledby="health-guarantee-title" className="scroll-mt-24 pb-16">
         <div className="mx-auto max-w-3xl px-5">
