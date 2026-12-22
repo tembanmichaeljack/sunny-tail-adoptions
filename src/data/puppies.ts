@@ -31,7 +31,7 @@ export const puppies: Puppy[] = [
     age: "9 weeks",
     color: "Warm apricot gold",
     weight: "8 lbs",
-    price: "$950",
+    price: "$1,800",
     status: "Available",
     temperament: ["Gentle", "Cuddly", "Quick learner"],
     description:
@@ -46,7 +46,7 @@ export const puppies: Puppy[] = [
     age: "10 weeks",
     color: "Bright white cream",
     weight: "11 lbs",
-    price: "$1,100",
+    price: "$2,200",
     status: "Available",
     temperament: ["Confident", "Playful", "Loyal"],
     description:
@@ -61,7 +61,7 @@ export const puppies: Puppy[] = [
     age: "8 weeks",
     color: "Cream with apricot ears",
     weight: "7 lbs",
-    price: "$1000",
+    price: "$1,700",
     status: "Sold",
     temperament: ["Sweet", "Observant", "Easy-going"],
     description:
@@ -76,7 +76,7 @@ export const puppies: Puppy[] = [
     age: "11 weeks",
     color: "Soft apricot cream",
     weight: "12 lbs",
-    price: "$1,600",
+    price: "$2,500",
     status: "Available",
     temperament: ["Energetic", "Social", "Food motivated"],
     description:
@@ -91,7 +91,7 @@ export const puppies: Puppy[] = [
     age: "9 weeks",
     color: "Ivory cream",
     weight: "9 lbs",
-    price: "$1,000",
+    price: "$1,800",
     status: "Available",
     temperament: ["Affectionate", "Snuggly", "Calm"],
     description:
@@ -106,7 +106,7 @@ export const puppies: Puppy[] = [
     age: "10 weeks",
     color: "Pale champagne cream",
     weight: "9 lbs",
-    price: "$1,300",
+    price: "$2,200",
     status: "Available",
     temperament: ["Curious", "Clever", "Devoted"],
     description:
