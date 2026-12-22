@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { SectionHeading } from "@/components/section-heading";
 
@@ -47,7 +47,7 @@ const faqs = [
   { q: "Do I pay when submitting the form?", a: "No payment is taken by the order form. Send your request to confirm availability and discuss the next steps." },
   { q: "Can I see the puppy before paying?", a: "Ask to arrange a visit or video call to see the puppy with its mother before making a payment." },
   { q: "How can I ask about upcoming litters?", a: "Use the upcoming-litter waitlist form on Our Puppies to record your interest. Joining does not reserve a puppy or guarantee availability." },
-  { q: "Where can I get health, deposit, refund and delivery terms?", a: "Contact Golden Sunny Tail and request the written terms before making a commitment or payment." },
+  { q: "Where can I get health, deposit, refund and delivery terms?", a: "Read our Health Guarantee on the Adoption page, including the 72-hour veterinary check and purchase-price refund terms for a returned puppy with a vet-confirmed serious pre-existing illness. Contact Golden Sunny Tail for the other written terms before making a commitment or payment." },
 ];
 
 function FaqPage() {
@@ -75,6 +75,7 @@ function FaqPage() {
               </details>
             ))}
           </div>
+          <Link to="/adoption" hash="health-guarantee" className="mt-6 inline-block font-medium text-primary underline underline-offset-4">Read our health guarantee</Link>
         </div>
       </section>
     </>
