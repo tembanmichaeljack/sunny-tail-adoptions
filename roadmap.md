@@ -8,3 +8,4 @@
 - [ ] Wire and verify email notification delivery — waiting for destination choice and any required sender setup.
 
 - [x] Exclude breeder-profile content from the improvements.
+- [x] Restore all four owner-approved testimonials and verify the redesigned cards on desktop and mobile.

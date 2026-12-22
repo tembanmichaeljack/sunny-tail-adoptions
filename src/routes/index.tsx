@@ -136,7 +136,7 @@ function Home() {
 
       <section className="py-16"><div className="mx-auto max-w-6xl px-5"><h2 className="text-3xl">Meet your puppy before paying</h2><p className="mt-4 text-muted-foreground">Ask us to arrange a visit or video call to see your puppy with its mother before making a payment.</p><div className="mt-6"><ContactActions /></div></div></section>
       <AdoptionProcess />
-      <Testimonials limit={3} />
+      <Testimonials />
     </>
   );
 }

@@ -56,13 +56,13 @@ export function Testimonials({
   heading?: boolean;
   limit?: number;
 }) {
-  const approvedTestimonials: Testimonial[] = []; // Display only owner-verified reviews.
+  const approvedTestimonials = testimonials; // The owner approved displaying all four existing reviews.
   const items = typeof limit === "number" ? approvedTestimonials.slice(0, limit) : approvedTestimonials;
 
   if (!items.length) return null;
 
   return (
-    <section className="py-14 sm:py-20">
+    <section aria-label="Family testimonials" className="py-14 sm:py-20">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-5">
         {heading ? (
           <SectionHeading
@@ -73,34 +73,38 @@ export function Testimonials({
         ) : null}
 
         <div
-          className={`grid grid-cols-1 gap-6 md:grid-cols-2 ${
+          className={`grid grid-cols-1 gap-5 md:grid-cols-2 ${
             heading ? "mt-10 sm:mt-12" : ""
           }`}
         >
           {items.map((t) => (
             <figure
               key={t.name}
-              className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-shadow hover:shadow-lg"
+              className="relative flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8"
             >
-              <img
-                src={t.photo}
-                alt={`${t.name} with their Golden Retriever`}
-                loading="lazy"
-                width={1000}
-                height={800}
-                className="mx-auto mt-6 size-20 rounded-full object-cover object-center sm:size-24"
-              />
-              <figcaption className="flex flex-1 flex-col p-4">
-
-                <blockquote className="mt-2 flex-1 text-[13px] leading-relaxed text-muted-foreground">
-                  <Quote className="mb-1 inline size-3.5 text-primary/40" /> {t.quote}
-                </blockquote>
-                <div className="mt-3 border-t border-border pt-3">
-                  <p className="text-sm font-medium">{t.name}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {t.puppy}
-                  </p>
+              <span aria-hidden="true" className="absolute inset-x-8 top-0 h-0.5 bg-honey/70" />
+              <figcaption className="flex flex-1 flex-col">
+                <div className="flex items-center gap-4">
+                  <img
+                    src={t.photo}
+                    alt={`${t.name} with their Golden Retriever`}
+                    loading="lazy"
+                    width={96}
+                    height={96}
+                    className="size-20 shrink-0 rounded-full object-cover object-center ring-4 ring-accent sm:size-24"
+                  />
+                  <div className="min-w-0">
+                    <p className="font-display text-lg leading-snug text-foreground sm:text-xl">{t.name}</p>
+                    <p className="mt-2 text-xs font-medium leading-relaxed text-muted-foreground">{t.puppy}</p>
+                  </div>
                 </div>
+                <div className="mt-6 flex items-center gap-3" aria-hidden="true">
+                  <Quote className="size-6 shrink-0 text-honey" />
+                  <span className="h-px flex-1 bg-border" />
+                </div>
+                <blockquote className="mt-4 flex-1 text-sm leading-7 text-foreground/85 sm:text-[15px]">
+                  <p>“{t.quote}”</p>
+                </blockquote>
               </figcaption>
             </figure>
           ))}
