@@ -37,7 +37,7 @@ export const testimonials: Testimonial[] = [
     puppy: "Adopted Pepper, 2026",
     photo: familyBrandy,
     quote:
-      "Pepper walks beautifully and is gentle with my daughter. Three years on, they still check in on her birthday.",
+      "Pepper walks beautifully and is gentle with my daughter. 10 months on, so happy to have had her.",
   },
   {
     name: "The Josh's family",
