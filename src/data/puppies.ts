@@ -62,7 +62,7 @@ export const puppies: Puppy[] = [
     color: "Cream with apricot ears",
     weight: "7 lbs",
     price: "$1,700",
-    status: "Sold",
+    status: "Available",
     temperament: ["Sweet", "Observant", "Easy-going"],
     description:
       "Daisy watches the world with her head tilted before joining in. She is quiet, tidy, and the easiest of the litter to settle — perfect for a calmer household or apartment life with regular walks. Already used to grooming, nail trims and gentle handling.",
