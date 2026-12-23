@@ -42,7 +42,7 @@ function PuppyPage() {
             <Link to="/adoption" hash="health-guarantee" className="mt-3 inline-block font-medium text-primary underline underline-offset-4">Read our health guarantee</Link>
           </div>
         </div>
-        <p className="mt-6 text-sm leading-relaxed text-muted-foreground">The listed age is not a medical assessment. Confirm current health details and request the written terms before paying.</p>
+        <p className="mt-6 text-sm leading-relaxed text-muted-foreground">The listed age is not a medical assessment. Once paid, the current health details and request the written terms will be shared.</p>
       </div>
     </section>
     <AdoptionProcess /><section id="order-form" className="mx-auto max-w-3xl scroll-mt-24 px-5 py-16"><h2 className="mb-6 text-3xl">Order request for {puppy.name}</h2><OrderForm puppyId={puppy.id} /></section></>;
