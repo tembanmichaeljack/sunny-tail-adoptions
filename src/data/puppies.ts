@@ -121,7 +121,7 @@ export const puppies: Puppy[] = [
     age: "10 weeks",
     color: "Pure snowy white",
     weight: "5 lbs",
-    price: "$1,200",
+    price: "$2,400",
     status: "Available",
     temperament: ["Gentle", "Curious", "Affectionate"],
     description:
