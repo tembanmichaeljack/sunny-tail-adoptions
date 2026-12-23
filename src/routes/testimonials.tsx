@@ -3,9 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SectionHeading } from "@/components/section-heading";
 import { Testimonials } from "@/components/testimonials";
 
-const title = "Family Photos & Reviews — Golden Sunny Tail";
+const title = "Golden Sunny Tail Reviews | Golden Retriever Puppy Families";
 const description =
-  "Family experiences at Golden Sunny Tail. Verified customer reviews are shared with permission.";
+  "Read four family testimonials about Golden Sunny Tail's Golden Retriever puppies, with customer words and family photos shared with permission.";
 
 const canonicalUrl = "https://www.sunnytailadoption.com/testimonials";
 

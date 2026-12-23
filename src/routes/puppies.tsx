@@ -7,9 +7,9 @@ import { PuppyCard } from "@/components/puppy-card";
 import { SectionHeading } from "@/components/section-heading";
 import { puppies } from "@/data/puppies";
 
-const title = "Available Golden Retriever Puppies — Golden Sunny Tail";
+const title = "Golden Retriever Puppies for Sale & Prices | Golden Sunny Tail";
 const description =
-  "Current Golden Retriever puppies with photos, temperament, pricing and a details view with the order form for each puppy.";
+  "Browse available Golden Retriever puppies with photos, listed ages, temperament and prices. Open each puppy's profile and contact us to confirm availability.";
 
 const canonicalUrl = "https://www.sunnytailadoption.com/puppies";
 
@@ -28,6 +28,24 @@ export const Route = createFileRoute("/puppies")({
       { name: "twitter:description", content: description },
     ],
     links: [{ rel: "canonical", href: canonicalUrl }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Golden Retriever puppies at Golden Sunny Tail",
+          url: canonicalUrl,
+          numberOfItems: puppies.length,
+          itemListElement: puppies.map((puppy, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: `${puppy.name} — Golden Retriever puppy`,
+            url: `${canonicalUrl}/${puppy.id}`,
+          })),
+        }),
+      },
+    ],
   }),
   component: PuppiesPage,
 });

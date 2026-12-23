@@ -6,9 +6,9 @@ import { ContactActions } from "@/components/contact-actions";
 import { SectionHeading } from "@/components/section-heading";
 import { site } from "@/data/site";
 
-const title = "Contact Golden Sunny Tail";
+const title = "Contact Golden Sunny Tail | Golden Retriever Puppy Enquiries";
 const description =
-  "Reach us by email or text, or send the order form to reserve a family-raised Golden Retriever puppy.";
+  "Text or email Golden Sunny Tail about Golden Retriever puppies, prices and availability. Send an order request to discuss your puppy and pickup or delivery.";
 
 const canonicalUrl = "https://www.sunnytailadoption.com/contact";
 

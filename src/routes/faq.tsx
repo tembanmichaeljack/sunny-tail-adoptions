@@ -3,9 +3,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SectionHeading } from "@/components/section-heading";
 
 
-const title = "Puppy Adoption FAQ — Golden Sunny Tail";
+const title = "Golden Retriever Puppy Adoption FAQ | Golden Sunny Tail";
 const description =
-  "Answers about puppy enquiries, order requests, meeting your puppy, upcoming-litter interest, and requesting written adoption terms.";
+  "Find answers about Golden Retriever puppy availability, order requests, meeting your puppy, upcoming litters and our health guarantee at Golden Sunny Tail.";
 
 const canonicalUrl = "https://www.sunnytailadoption.com/faq";
 

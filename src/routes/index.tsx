@@ -11,9 +11,9 @@ import { Button } from "@/components/ui/button";
 import { puppies } from "@/data/puppies";
 import { site } from "@/data/site";
 
-const title = "Golden Sunny Tail — Golden Retriever Puppies";
+const title = "Golden Retriever Puppies for Sale | Golden Sunny Tail";
 const description =
-  "Browse Golden Retriever puppy photos, profiles and prices. Text Golden Sunny Tail or send an order request to confirm availability.";
+  "Find Golden Retriever puppies for sale at Golden Sunny Tail. Compare puppy photos, ages and prices, read our health guarantee, and ask about availability.";
 const canonicalUrl = "https://www.sunnytailadoption.com/";
 
 export const Route = createFileRoute("/")({

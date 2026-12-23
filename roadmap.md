@@ -10,3 +10,7 @@
 - [x] Exclude breeder-profile content from the improvements.
 - [x] Restore all four owner-approved testimonials and verify the redesigned cards on desktop and mobile.
 - [x] Add the owner-approved health guarantee to Adoption and link it from FAQ.
+
+- [x] Improve public-page search titles, descriptions and puppy-list structured data; verify all 14 public pages.
+- [ ] Confirm the main search address with the owner before changing canonical or sitemap addresses.
+- [ ] Confirm the target country and service area before adding location-specific search content.

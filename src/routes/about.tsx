@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { SectionHeading } from "@/components/section-heading";
 
-const title = "About Our Kennel — Golden Sunny Tail";
+const title = "About Golden Sunny Tail | Golden Retriever Puppies";
 const description =
   "Learn about Golden Sunny Tail and ask to meet your Golden Retriever puppy before making a payment.";
 

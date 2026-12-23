@@ -4,9 +4,9 @@ import { AdoptionProcess } from "@/components/adoption-process";
 import { OrderForm } from "@/components/order-form";
 import { SectionHeading } from "@/components/section-heading";
 
-const title = "Adoption Process & Order Form — Golden Sunny Tail";
+const title = "Golden Retriever Puppy Adoption & Health Guarantee | Golden Sunny Tail";
 const description =
-  "How to adopt a Golden Retriever puppy: browse and choose, fill out the order form, then confirm pickup or delivery.";
+  "Learn how to request a Golden Retriever puppy, confirm pickup or delivery, and read our 72-hour veterinary check and purchase-price refund health guarantee.";
 
 const canonicalUrl = "https://www.sunnytailadoption.com/adoption";
 
